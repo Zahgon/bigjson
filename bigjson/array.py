@@ -19,8 +19,7 @@ class Array:
         self._read_all()
 
     def to_python(self):
-        self.reader._seek(self.begin_pos)
-        return self._read_all(to_python=True)
+        pass
 
     def _read_all(self, to_python=False):
         """ Reads and validates all bytes in
@@ -28,42 +27,7 @@ class Array:
 
         If 'to_python' is set to true, then returns list.
         """
-        if to_python:
-            python_list = []
-        else:
-            python_list = None
-
-        self.length = 0
-
-        self.reader._seek(self.begin_pos)
-
-        if not self.reader._skip_if_next('['):
-            raise Exception(u'Missing "["!')
-
-        self.reader._skip_whitespace()
-
-        if self.reader._skip_if_next(']'):
-            return python_list
-
-        while True:
-            # Skip or read element
-            if to_python:
-                python_list.append(self.reader.read(read_all=True, to_python=True))
-            else:
-                self.reader.read(read_all=True)
-
-            self.length += 1
-
-            # Skip comma or "]" and whitespace around it
-            self.reader._skip_whitespace()
-            if self.reader._skip_if_next(','):
-                self.reader._skip_whitespace()
-            elif self.reader._skip_if_next(']'):
-                break
-            else:
-                raise Exception(u'Expected "," or "]"!')
-
-        return python_list
+        pass
 
     def __getitem__(self, index):
         # TODO: Support negative indexes!
